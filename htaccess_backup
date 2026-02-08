@@ -1,0 +1,28 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Allow all for development
+Require all granted
+
+# Prevent access to sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "(\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|swp)|~)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect includes directory
+RedirectMatch 403 ^/includes/.*$
+
+# Simple URL rewriting
+RewriteEngine On
+RewriteBase /cargoconnect/
+
+# If file/directory doesn't exist, redirect to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
